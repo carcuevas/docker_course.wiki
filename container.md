@@ -1,4 +1,4 @@
-
+---
 
 ## Basic commands for docker containers
 
@@ -318,12 +318,22 @@ So what's it actually happening when we execute this command is:
 5. Start container using the CMD inside the Dockerimage
 
 
-    * We can also for example start a new container interactively using the parameter ```-it``` as in the example:
+#### Run a container in Interactive mode 
 
-        ```docker container run -it --name proxy nginx:latest /bin/bash``` 
+We can also for example start a new container interactively using the parameter ```-it``` as in the example:
+
+```docker container run -it --name proxy nginx:latest /bin/bash``` 
     
     So whenever we exit this bash the container will stop
     * Dont confuse it with ```docker container exec```
+
+#### Run a container without virtual network
+
+Well sometimes can be useful just to use
+
+```--net=host```
+
+
 ###  Docker container top
 
 This will show the processes running inside the specified container
