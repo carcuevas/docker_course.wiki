@@ -2,6 +2,13 @@
 
 ## Basic commands for docker containers
 
+### Docker container exec
+This command will execute an additional command inside of a **running container** 
+    
+* For example if we want to execute some additional command in interactive mode we use:
+
+```docker container exec -it```
+
 
 ###  Docker container inspect
 
@@ -37,7 +44,7 @@ For example:
         "ResolvConfPath": "/var/lib/docker/containers/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf042/resolv.conf",
         "HostnamePath": "/var/lib/docker/containers/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf042/hostname",
         "HostsPath": "/var/lib/docker/containers/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf042/hosts",
-        "LogPath": "/var/lib/docker/containers/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf042/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf0$
+        "LogPath": "/var/lib/docker/containers/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf042/4793f8a12980b98293860f5760886d16dd6a509fa71b656aa0d906d565cdf0$"
         "Name": "/mysql",
         "RestartCount": 0,
         "Driver": "overlay2",
@@ -120,8 +127,6 @@ For example:
             "IOMaximumIOps": 0,
             "IOMaximumBandwidth": 0,
             "MaskedPaths": [
-            "IOMaximumBandwidth": 0,
-            "MaskedPaths": [
                 "/proc/acpi",
                 "/proc/kcore",
                 "/proc/keys",
@@ -143,7 +148,7 @@ For example:
         },
         "GraphDriver": {
             "Data": {
-                "LowerDir": "/var/lib/docker/overlay2/527735eeec9cd54797f428f42813017e773c80d360e7702ef763a86d0cbf9224-init/diff:/var/lib/docker/overlay2/f70ff4b52b8a4606194d$
+                "LowerDir": "/var/lib/docker/overlay2/527735eeec9cd54797f428f42813017e773c80d360e7702ef763a86d0cbf9224-init/diff:/var/lib/docker/overlay2/f70ff4b52b8a4606194d$"
                 "MergedDir": "/var/lib/docker/overlay2/527735eeec9cd54797f428f42813017e773c80d360e7702ef763a86d0cbf9224/merged",
                 "UpperDir": "/var/lib/docker/overlay2/527735eeec9cd54797f428f42813017e773c80d360e7702ef763a86d0cbf9224/diff",
                 "WorkDir": "/var/lib/docker/overlay2/527735eeec9cd54797f428f42813017e773c80d360e7702ef763a86d0cbf9224/work"
@@ -313,7 +318,12 @@ So what's it actually happening when we execute this command is:
 5. Start container using the CMD inside the Dockerimage
 
 
+    * We can also for example start a new container interactively using the parameter ```-it``` as in the example:
 
+        ```docker container run -it --name proxy nginx:latest /bin/bash``` 
+    
+    So whenever we exit this bash the container will stop
+    * Dont confuse it with ```docker container exec```
 ###  Docker container top
 
 This will show the processes running inside the specified container
@@ -321,8 +331,21 @@ This will show the processes running inside the specified container
 ```docker container top  container_name```
 
 
+###  Docker container start
+
+This command start an stopped containercontainer
+
+```docker container start  container_name```
+
+* Actually also we can start an **exited** container in interactive way with ```-ai``` parameter as for example:
+
+```docker container start -ai ubuntu```
+
+
+
 ###  Docker container stats
 
 This will show the performance of the the specified container
 
 ```docker container stats  container_name```
+
