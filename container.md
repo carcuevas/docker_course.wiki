@@ -273,11 +273,27 @@ For example:
     }
 ]
 ```
+
+#### --format option
+We can *--format* option so we can read the output easier as for example:
+
+``` docker 
+docker container inspect --format  '{{ .NetworkSettings.IPAddress }}' 4793f8a12980 ```
+ 
+172.17.0.3
+
+
 ###  Docker container logs
 
 This will just show the logs of the specified container
 
 ```docker container logs container_name```
+
+###  Docker container port
+
+This will just show the ports are exposed in the container
+
+```docker container port container_name```
 
 ###  Docker container rm
 
