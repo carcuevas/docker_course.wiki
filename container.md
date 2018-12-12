@@ -334,6 +334,8 @@ So what's it actually happening when we execute this command is:
 4. OPens up the port 80 and forward it to the 80 in container
 5. Start container using the CMD inside the Dockerimage
 
+#### We can add an DNS alias of our container just using the option --net-alias
+
 
 #### Run a container in Interactive mode 
 
