@@ -26,6 +26,13 @@ How to make containers talk since we cannot rely in Ip addreses, all the time cr
 
 So in order to dont containers to talk, they need to be in the same virtual networks and we can use the docker container name to access it
 
+### DNS Round Robin
+
+So in docker actually we can have same *aliases* pointing to different containers. (as for example google.com has diffent IPs with the same alias).
+
+So from docker engine 1.11 we can create different alias so multiple containers can respond to the same DNS name. Check the *--net-alias* option for *docker container run* so we can create a new DNS alias name to the created container.
+
+
 ## Docker network commands:
 
 ### docker network ls
