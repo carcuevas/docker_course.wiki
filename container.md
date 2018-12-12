@@ -278,7 +278,8 @@ For example:
 We can *--format* option so we can read the output easier as for example:
 
 ``` docker 
-docker container inspect --format  '{{ .NetworkSettings.IPAddress }}' 4793f8a12980 ```
+docker container inspect --format  '{{ .NetworkSettings.IPAddress }}' 4793f8a12980 
+```
  
 172.17.0.3
 
