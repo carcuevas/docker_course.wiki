@@ -343,6 +343,10 @@ We can also for example start a new container interactively using the parameter 
     So whenever we exit this bash the container will stop
     * Dont confuse it with ```docker container exec```
 
+* For this maybe it can be useful the *--rm* parameter as:
+ ```docker container run --rm -it name proxy nginx:latest /bin/bash```
+ after exiting the container it will be automatically removed.
+
 #### Run a container without virtual network
 
 Well sometimes can be useful just to use
