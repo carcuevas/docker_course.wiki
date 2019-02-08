@@ -15,43 +15,16 @@
 
  ##  Commands
 
- ### history
 
- So if we do: 
+ ### build
+ This command is used to create image from a Dockerfile
 
- ```
- docker image history nginx:latest 
-
- ```
-
- We have
+ So normally we run from the directory we have our Dockerfile as follows:
 
  ```
- IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
-42b4762643dc        13 days ago         /bin/sh -c #(nop)  CMD ["nginx" "-g" "daemon…   0B                  
-<missing>           13 days ago         /bin/sh -c #(nop)  STOPSIGNAL SIGTERM           0B                  
-<missing>           13 days ago         /bin/sh -c #(nop)  EXPOSE 80                    0B                  
-<missing>           13 days ago         /bin/sh -c ln -sf /dev/stdout /var/log/nginx…   22B                 
-<missing>           13 days ago         /bin/sh -c set -x  && apt-get update  && apt…   53.9MB              
-<missing>           13 days ago         /bin/sh -c #(nop)  ENV NJS_VERSION=1.15.8.0.…   0B                  
-<missing>           13 days ago         /bin/sh -c #(nop)  ENV NGINX_VERSION=1.15.8-…   0B                  
-<missing>           13 days ago         /bin/sh -c #(nop)  LABEL maintainer=NGINX Do…   0B                  
-<missing>           2 weeks ago         /bin/sh -c #(nop)  CMD ["bash"]                 0B                  
-<missing>           2 weeks ago         /bin/sh -c #(nop) ADD file:a65337a57a064a79a…   55.3MB
-
+docker image build  -t image_name:tag .
  ```
-So actually it's a *history* of images layers, so from the scratch, and then after little change it is here.  
-
-When we have for example a change of **0B** means that there is no change in data but just in metadata, for example:
-
-```
- CMD ["bash"]                 0B 
- ```
-So what it's done, is that in order to save space the same thing is not saved twice, that is why layers are just incremental changes.
-
-
-* Furthermore, docker when creates a container from an image what is actually doing is adding one more layer to the image (from which the container was created). Even if we create one more container from the same image, it will create one more layer in which will be the differences between these two containers.
-
+ 
 
  ### commit
 
@@ -176,6 +149,45 @@ So this command it will give all details about the metadata of the image
 
 ```
 
+### history
+
+ So if we do: 
+
+ ```
+ docker image history nginx:latest 
+
+ ```
+
+ We have
+
+ ```
+ IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
+42b4762643dc        13 days ago         /bin/sh -c #(nop)  CMD ["nginx" "-g" "daemon…   0B                  
+<missing>           13 days ago         /bin/sh -c #(nop)  STOPSIGNAL SIGTERM           0B                  
+<missing>           13 days ago         /bin/sh -c #(nop)  EXPOSE 80                    0B                  
+<missing>           13 days ago         /bin/sh -c ln -sf /dev/stdout /var/log/nginx…   22B                 
+<missing>           13 days ago         /bin/sh -c set -x  && apt-get update  && apt…   53.9MB              
+<missing>           13 days ago         /bin/sh -c #(nop)  ENV NJS_VERSION=1.15.8.0.…   0B                  
+<missing>           13 days ago         /bin/sh -c #(nop)  ENV NGINX_VERSION=1.15.8-…   0B                  
+<missing>           13 days ago         /bin/sh -c #(nop)  LABEL maintainer=NGINX Do…   0B                  
+<missing>           2 weeks ago         /bin/sh -c #(nop)  CMD ["bash"]                 0B                  
+<missing>           2 weeks ago         /bin/sh -c #(nop) ADD file:a65337a57a064a79a…   55.3MB
+
+ ```
+So actually it's a *history* of images layers, so from the scratch, and then after little change it is here.  
+
+When we have for example a change of **0B** means that there is no change in data but just in metadata, for example:
+
+```
+ CMD ["bash"]                 0B 
+ ```
+So what it's done, is that in order to save space the same thing is not saved twice, that is why layers are just incremental changes.
+
+
+* Furthermore, docker when creates a container from an image what is actually doing is adding one more layer to the image (from which the container was created). Even if we create one more container from the same image, it will create one more layer in which will be the differences between these two containers.
+
+
+
 ### push
 
 This will push the image to the  registry  (hub by default) so it is similar to **git push**
@@ -200,6 +212,61 @@ docker logout
  ```
 
  ** If we dont specify the tag , automatically will be set to **latest**, as for the best practice better to use latest for the last stable image.
+
+
+
+ ## Docker file
+
+By default always **Dockerfile** is the name of the file or
+
+```docker build -f docker_file . ```
+
+So the Dockerfile has different parts, and the order of them matters because it has a top-down structure. And every stand will generate a new layer in the image. So another best practice always put the things which are less likely to change at the beginning of the Dockerfile and the ones which will be changing more at the end.
+
+For building an image from a Dockerfile check the *build command* section
+
+
+ ### FROM part
+
+ Here we specify from where we are creating the image as for example:
+
+ ```FROM debian:jessie```
+
+ ### WORKDIR part
+ As a best practice, also use WORKDIR for set the current directory where everything should be done.
+
+ 
+ ### COPY part
+ This one is simply for copying files from the local machine to the container.
+
+
+ ### ENV part
+ It is the way of setting environment variables. The main way to set keys and valules
+
+ ### RUN part
+
+ Actually it is just executing some shell-scripts inside the container. So as best practices better to concatenate as many commands (for example using &&) as we can, so we will not generate many layers.
+
+ Here very typical thing for doing the login is to do the following:
+
+ ```
+ ln -sf /dev/stdout /var/log/blablaba.log \
+ ln -sf /dev/stderr /var/log/error_balbla.log
+ ```
+
+ So we will log properly...
+
+ ### EXPOSE part
+  * By default **no** TCP/UDP ports are opened by default, so here we have to open to the network here. 
+
+  ```
+  EXPOSE 80 443
+  ```
+
+  ### CMD part  
+   It is a required parameter where is the final command which will be executed, whenever we will run a new container from the image. Or we start a container.
+
+
 
 
 
